@@ -1,0 +1,139 @@
+df: "abbive_bac_taxa_non_zero.txt"
+metadata: "abbive_bac_metdata_clinical_paired.txt"
+k2_mpa_map: "workflow/inspect_mpa_k2plusdb.txt"
+
+# List of experimental filters
+Exp_filters:
+    [
+        "Baseline","Week_8","Baseline_Remission","Week_8_Remission"
+    ]
+
+# Uncomment the following lines to add more experimental filters
+# Exp_filters:
+#     [
+#         "All","Baseline","Week_8","Remission","Baseline_Remission","Week_8_Remission"
+#     ]
+
+meta_fct: 
+    All: "response"
+    Baseline: "response"
+    Week_8: "response"
+    Remission: "response"
+    Baseline_Remission: "response"
+    Week_8_Remission: "response"
+
+meta_fct_levels:
+    All: ["Non-responder", "Responder","Remission"]
+    Baseline: ["Non-responder", "Responder","Remission"]
+    Week_8: ["Non-responder", "Responder","Remission"]
+    Remission: ["Non-responder", "Remission"]
+    Baseline_Remission: ["Non-responder", "Remission"]
+    Week_8_Remission: ["Non-responder", "Remission"]
+
+meta_fct_colors:
+    All: ["red3", "turquoise3","blue3"]
+    Baseline: ["red3", "turquoise3","blue3"]
+    Week_8: ["red3", "turquoise3","blue3"]
+    Remission: ["red3", "blue3"]
+    Baseline_Remission: ["red3", "blue3"]
+    Week_8_Remission: ["red3", "blue3"]
+
+meta_fct2: 
+    All: "visit"
+    Baseline: NULL
+    Week_8: NULL
+    Remission: "visit"
+    Baseline_Remission: NULL
+    Week_8_Remission: NULL
+
+meta_fct2_levels:
+    All: ["Baseline", "Week_8"]
+    Baseline: NULL
+    Week_8: NULL
+    Remission: ["Baseline", "Week_8"]
+    Baseline_Remission: NULL
+    Week_8_Remission: NULL
+
+meta_fct2_colors:
+    All: ["black", "gray40"]
+    Baseline: NULL
+    Week_8: NULL
+    Remission: ["black", "gray40"]
+    Baseline_Remission: NULL
+    Week_8_Remission: NULL
+
+meta_facet_fcts: 
+  All: "visit"
+  Remission: "visit"
+
+meta_shapes_fct: 
+  All: "response"
+  Remission: "response"
+
+meta_shapes_fct_levels:
+    All: ["Non-responder", "Responder","Remission"]
+    Remission: ["Non-responder", "Remission"]
+
+meta_shapes_vec: 
+  All: [15,17,19]
+  Remission: [15,19]
+
+domains: ["bacteria", "archaea", "viruses", "fungi"]
+lev_tax: ["Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species"]
+
+seed: 5610
+
+rare_depth:
+    All: 20200
+    Baseline: 20200
+    Week_8: 20200
+    Remission: 20200
+    Baseline_Remission: 20200
+    Week_8_Remission: 20200
+
+# Choose the analysis test from t_test, one_way_anova, two_way_anova, two_way_anova_mixed
+analysis_test:
+    All: "two_way_anova_mixed"
+    Baseline: "one_way_anova"
+    Week_8: "one_way_anova"
+    Remission: "two_way_anova_mixed"
+    Baseline_Remission: "one_way_anova"
+    Week_8_Remission: "one_way_anova"
+
+analysis_fct:
+    All: "response"
+    Baseline: "response"
+    Week_8: "response"
+    Remission: "response"
+    Baseline_Remission: "response"
+    Week_8_Remission: "response"
+
+analysis_fct2:
+    All: "visit"
+    Remission: "visit"
+
+
+random_effect:
+    All: "pat_id"
+    Remission: "pat_id"
+
+grouped_taxa_bars_params:
+    - All: [1.5,"response","visit"]
+    - Remission: [1.5,"response","visit"]
+    - Baseline: [1.5,"response"]
+    - Week_8: [1.5,"response"]
+    - Baseline_Remission: [1.5,"response"]
+    - Week_8_Remission: [1.5,"response"]
+
+# lefse_params:
+#     - class: ["class","subclass"]
+#     - All: ["visit", "response"]
+#     - Remission: ["visit", "response"]
+
+lefse_params:
+    - class: ["class"]
+    - Baseline: ["response"]
+    - Week_8: ["response"]
+    - Baseline_Remission: ["response"]
+    - Week_8_Remission: ["response"]
+
